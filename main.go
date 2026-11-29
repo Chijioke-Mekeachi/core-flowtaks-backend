@@ -5,8 +5,8 @@ import (
 	"flowtaks/src/script"
 	"fmt"
 	"github.com/gin-gonic/gin"
-	"github.com/joho/godotenv"
-	"log"
+	// "github.com/joho/godotenv"
+	// "log"
 	"net/http"
 )
 
@@ -38,10 +38,10 @@ func TestAll(c *gin.Context) {
 
 func main() {
 	// err := godotenv.Load()
-	err := godotenv.Load()
-	if err != nil {
-		log.Println(".env file not found; using environment variables")
-	}
+	// err := godotenv.Load()
+	// if err != nil {
+	// 	log.Println(".env file not found; using environment variables")
+	// }
 	router := gin.Default()
 	// default page
 	router.GET("/", func(c *gin.Context) {
