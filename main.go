@@ -4,55 +4,52 @@ import (
 	"flowtaks/src/db"
 	"flowtaks/src/script"
 	"fmt"
-	"net/http"
-	"log"
-	"github.com/joho/godotenv"
 	"github.com/gin-gonic/gin"
+	"github.com/joho/godotenv"
+	"log"
+	"net/http"
 )
 
-
-
-func TestAll(c *gin.Context){
+func TestAll(c *gin.Context) {
 	SMTP, err := script.TestSMTP()
-	if err != nil{
+	if err != nil {
 		fmt.Println("STMP Failed", err)
 	}
 	AI, err := script.TestOpenAI()
-	if err != nil{
+	if err != nil {
 		fmt.Println("AI Failed ", err)
 	}
 	OAUTH, err := script.TestGoogleOAuth()
-	if err != nil{
+	if err != nil {
 		fmt.Println("OAUTH failed", err)
 	}
 	DB, err := db.ConnectDatabase()
-	if err != nil{
+	if err != nil {
 		fmt.Println("DATABSE FAILED", err)
 	}
 	c.JSON(http.StatusOK, gin.H{
-		"message":"Health status of the External APIs and DB",
-		"SMTP": SMTP,
-		"AI":AI,
-		"OAUTH":OAUTH,
-		"DB":DB,
+		"message": "Health status of the External APIs and DB",
+		"SMTP":    SMTP,
+		"AI":      AI,
+		"OAUTH":   OAUTH,
+		"DB":      DB,
 	})
 }
 
-
-
-func main(){
+func main() {
+	// err := godotenv.Load()
 	err := godotenv.Load()
-    if err != nil {
-        log.Fatal("Error loading .env file:", err)
-    }
+	if err != nil {
+		log.Println(".env file not found; using environment variables")
+	}
 	router := gin.Default()
 	// default page
-	router.GET("/", func (c * gin.Context){
+	router.GET("/", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{
-			"message":"Flowtaks API",
+			"message": "Flowtaks API",
 		})
 	})
-	router.GET("/health",TestAll)
+	router.GET("/health", TestAll)
 
 	router.Run(":8000")
 
