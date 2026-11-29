@@ -6,8 +6,9 @@ import (
 	"fmt"
 	"github.com/gin-gonic/gin"
 	// "github.com/joho/godotenv"
-	// "log"
+	"log"
 	"net/http"
+	"os"
 )
 
 func TestAll(c *gin.Context) {
@@ -51,6 +52,13 @@ func main() {
 	})
 	router.GET("/health", TestAll)
 
-	router.Run(":8000")
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8000"
+	}
+
+	if err := router.Run(":" + port); err != nil {
+		log.Fatal("Failed to start server:", err)
+	}
 
 }
