@@ -46,7 +46,13 @@ func main(){
         log.Fatal("Error loading .env file:", err)
     }
 	router := gin.Default()
-	router.GET("/health",TestAll )
+	// default page
+	router.GET("/", func (c * gin.Context){
+		c.JSON(http.StatusOK, gin.H{
+			"message":"Flowtaks API",
+		})
+	})
+	router.GET("/health",TestAll)
 
 	router.Run(":8000")
 
